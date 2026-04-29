@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adrian Fernandes — Marketing & Creative</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0a;
+    --bg2: #111111;
+    --bg3: #181818;
+    --border: rgba(255,255,255,0.07);
+    --border-hover: rgba(255,255,255,0.15);
+    --text: #f0ede8;
+    --muted: #888;
+    --accent: #c8f55a;
+    --accent2: #7ef4c2;
+    --serif: 'Bebas Neue', sans-serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 3rem;
+    border-bottom: 1px solid var(--border);
+    background: rgba(10,10,10,0.85);
+    backdrop-filter: blur(12px);
+  }
+  .nav-logo {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 3rem;
+    padding-top: 8rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--serif);
+    font-size: clamp(120px, 18vw, 280px);
+    color: rgba(255,255,255,0.025);
+    white-space: nowrap;
+    user-select: none;
+    pointer-events: none;
+    letter-spacing: -0.02em;
+  }
+  .hero-tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    margin-bottom: 1.5rem;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(64px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    margin-bottom: 2rem;
+  }
+  .hero-name span { color: var(--accent); }
+  .hero-desc {
+    max-width: 580px;
+    font-size: 17px;
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: 3rem;
+  }
+  .hero-cta { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 0.7rem 1.6rem;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0a0a0a;
+    border: none;
+  }
+  .btn-primary:hover { background: #d8ff6a; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-hover);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-scroll {
+    position: absolute; bottom: 2rem; right: 3rem;
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    letter-spacing: 0.15em; text-transform: uppercase;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .hero-scroll::before {
+    content: '';
+    display: block; width: 40px; height: 1px;
+    background: var(--muted);
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 3rem; border-bottom: 1px solid var(--border); }
+  .section-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(42px, 6vw, 80px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .about-bio { font-size: 16px; color: #aaa; line-height: 1.85; }
+  .about-bio p + p { margin-top: 1.25rem; }
+  .skills-block { }
+  .skills-category { margin-bottom: 2rem; }
+  .skills-cat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-tag {
+    padding: 5px 14px;
+    border: 1px solid var(--border-hover);
+    border-radius: 2px;
+    font-size: 13px;
+    color: #ccc;
+    transition: all 0.2s;
+  }
+  .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* BRANDS */
+  .brands-section { padding: 3rem; border-bottom: 1px solid var(--border); }
+  .brands-label {
+    font-family: var(--mono); font-size: 11px; color: var(--muted);
+    letter-spacing: 0.2em; text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .brands-scroll {
+    display: flex; gap: 3rem; align-items: center; flex-wrap: wrap;
+  }
+  .brand-item {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+    white-space: nowrap;
+  }
+  .brand-item:hover { color: rgba(255,255,255,0.6); }
+
+  /* WORK */
+  .work-list { display: flex; flex-direction: column; gap: 0; }
+  .work-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: start;
+    gap: 2rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border);
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+  .work-item:last-child { border-bottom: 1px solid var(--border); }
+  .work-item:hover .work-number { color: var(--accent); }
+  .work-item:hover .work-arrow { opacity: 1; transform: translateX(0); }
+  .work-number {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 4px;
+    transition: color 0.2s;
+  }
+  .work-content { }
+  .work-client {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 0.4rem;
+  }
+  .work-title {
+    font-family: var(--serif);
+    font-size: clamp(22px, 3vw, 32px);
+    letter-spacing: 0.02em;
+    margin-bottom: 0.75rem;
+    line-height: 1.1;
+  }
+  .work-desc { font-size: 14px; color: var(--muted); max-width: 580px; line-height: 1.7; }
+  .work-outcomes {
+    margin-top: 1.25rem;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .work-item.open .work-outcomes { display: flex; }
+  .work-outcome {
+    font-size: 13px; color: #aaa;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .work-outcome::before {
+    content: '→';
+    color: var(--accent2);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .work-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 1rem; }
+  .work-tag {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    color: var(--muted);
+  }
+  .work-arrow {
+    font-size: 20px; color: var(--accent);
+    opacity: 0; transform: translateX(-8px);
+    transition: all 0.25s; margin-top: 4px;
+  }
+  .work-images {
+    display: none;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 1.5rem;
+    grid-column: 1 / -1;
+  }
+  .work-item.open .work-images { display: grid; }
+  .work-img-wrap {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+  .work-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .work-img-cap { font-size: 11px; color: var(--muted); padding: 6px 10px; }
+
+  /* CONTACT */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: end;
+  }
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(52px, 7vw, 100px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+  }
+  .contact-heading span { color: var(--accent); }
+  .contact-links { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-link {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--accent); color: var(--accent); }
+  .contact-link-label { font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .contact-link-value { font-family: var(--mono); font-size: 13px; color: var(--muted); }
+  .contact-link:hover .contact-link-value { color: var(--accent); }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-copy { font-family: var(--mono); font-size: 11px; color: var(--muted); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag { animation: fadeUp 0.6s ease both; animation-delay: 0.1s; }
+  .hero-name { animation: fadeUp 0.6s ease both; animation-delay: 0.2s; }
+  .hero-desc { animation: fadeUp 0.6s ease both; animation-delay: 0.35s; }
+  .hero-cta { animation: fadeUp 0.6s ease both; animation-delay: 0.5s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .hero { padding: 2rem 1.5rem; padding-top: 6rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .work-item { grid-template-columns: 50px 1fr; }
+    .work-arrow { display: none; }
+    footer { padding: 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#top">AF — Portfolio</a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg-text">ADRIAN</div>
+  <div class="hero-tag">// Marketing & Creative Professional — Toronto, CA</div>
+  <h1 class="hero-name">Adrian<br><span>Fernandes</span></h1>
+  <p class="hero-desc">Turning strategy into stories that inspire action. I help brands communicate with clarity and purpose — from integrated campaigns to creative direction and brand identity.</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn btn-primary">View Work</a>
+    <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands-section">
+  <div class="brands-label">// Brands I've worked with</div>
+  <div class="brands-scroll">
+    <span class="brand-item">CAST GROUP</span>
+    <span class="brand-item">P&amp;G</span>
+    <span class="brand-item">US POLO ASSN.</span>
+    <span class="brand-item">JSW GROUP</span>
+    <span class="brand-item">ASIAN PAINTS</span>
+    <span class="brand-item">ROSE TUTORING</span>
+    <span class="brand-item">SOUZAS KITCHEN</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// 01 — About</div>
+  <div class="section-title">The<br>Strategy</div>
+  <div class="about-grid">
+    <div class="about-bio">
+      <p>I've spent my career helping brands communicate with clarity and purpose. As a Marketing Coordinator at CAST Group of Companies, I managed campaign workflows, optimized content for digital platforms, and supported PR, social media, and CRM outreach.</p>
+      <p>Earlier, as an Account Manager and Copywriter in creative agencies, I worked with global and local brands across finance, lifestyle, education, and technology sectors. These experiences strengthened my ability to translate complex ideas into accessible, persuasive communication.</p>
+      <p>My approach is rooted in empathy and strategy — understanding what motivates people, and building marketing stories that reflect value, not just visibility.</p>
+    </div>
+    <div class="skills-block">
+      <div class="skills-category">
+        <div class="skills-cat-label">// Core Skills</div>
+        <div class="skills-list">
+          <span class="skill-tag">Content Strategy</span>
+          <span class="skill-tag">Campaign Planning</span>
+          <span class="skill-tag">Account Management</span>
+          <span class="skill-tag">SEO Optimization</span>
+          <span class="skill-tag">Copywriting</span>
+          <span class="skill-tag">Digital Communications</span>
+          <span class="skill-tag">Web Design</span>
+          <span class="skill-tag">Product Photography</span>
+          <span class="skill-tag">Email Marketing</span>
+          <span class="skill-tag">Trade Show Planning</span>
+          <span class="skill-tag">Event Planning</span>
+        </div>
+      </div>
+      <div class="skills-category">
+        <div class="skills-cat-label">// Platforms & Tools</div>
+        <div class="skills-list">
+          <span class="skill-tag">Zoho CRM</span>
+          <span class="skill-tag">Adobe Creative Suite</span>
+          <span class="skill-tag">GA4</span>
+          <span class="skill-tag">SEMrush</span>
+          <span class="skill-tag">Meta Business</span>
+          <span class="skill-tag">Mailchimp</span>
+          <span class="skill-tag">WordPress</span>
+          <span class="skill-tag">Notion</span>
+          <span class="skill-tag">Google Search Console</span>
+          <span class="skill-tag">Trello</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-label">// 02 — Selected Work</div>
+  <div class="section-title">Case<br>Studies</div>
+  <div class="work-list">
+
+    <!-- 1. CAST Group -->
+    <div class="work-item" onclick="toggleWork(this)">
+      <div class="work-number">01</div>
+      <div class="work-content">
+        <div class="work-client">CAST Group of Companies</div>
+        <div class="work-title">Email & Social Media Content Strategy</div>
+        <div class="work-desc">Led cross-functional marketing for BlackTrax and Wysiwyg. Managed email campaigns for 50,000+ contacts, optimized UX for international audiences, and coordinated 50+ annual campaigns across sales, product, and creative teams.</div>
+        <div class="work-tags">
+          <span class="work-tag">Email Marketing</span>
+          <span class="work-tag">Social Media</span>
+          <span class="work-tag">CRM</span>
+          <span class="work-tag">SEO</span>
+          <span class="work-tag">UX</span>
+        </div>
+        <div class="work-outcomes">
+          <div class="work-outcome">Improved campaign delivery timelines by 30% through cross-functional coordination for 50+ annual campaigns</div>
+          <div class="work-outcome">Increased email engagement by 15% using Zoho Marketing Plus for 50,000+ contacts (CASL & GDPR compliant)</div>
+          <div class="work-outcome">Achieved No. 1 search ranking for key targets, driving 15% increase in lead conversions</div>
+          <div class="work-outcome">Reduced bounce rates by 15% and increased session duration by 20% through UX improvements</div>
+        </div>
+        <div class="work-images">
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/ed73cd37-06c3-11f1-9dcd-0242ac110002-Screenshot_2026-02-10_at_3.11.16_PM.png" alt="Email Banner" loading="lazy"></div>
+            <div class="work-img-cap">Email Banner</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/5a98f25e-06c4-11f1-a823-0242ac110002-USITT_Email_Banner_with_CAST_Logo-01.png" alt="USITT Email Banner" loading="lazy"></div>
+            <div class="work-img-cap">USITT Email Banner</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/8713ca68-06c4-11f1-8e75-0242ac110002-Wysiwyg_Membership_Promo_Social_Post_1080_x_1080_2.png" alt="Wysiwyg Promo" loading="lazy"></div>
+            <div class="work-img-cap">Wysiwyg Membership Promo</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/a3cd386e-06c3-11f1-a7fb-0242ac110002-Screenshot_2026-02-10_at_3.19.38_PM.png" alt="Social Post" loading="lazy"></div>
+            <div class="work-img-cap">Social Campaign Post</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-arrow">↗</div>
+    </div>
+
+    <!-- 2. P&G -->
+    <div class="work-item" onclick="toggleWork(this)">
+      <div class="work-number">02</div>
+      <div class="work-content">
+        <div class="work-client">Procter & Gamble</div>
+        <div class="work-title">Digital Display Copywriting</div>
+        <div class="work-desc">Wrote copy for Google Display Network banners across multiple P&G product lines. Ensured brand consistency and compliance with global quality and tone guidelines while meeting tight delivery schedules.</div>
+        <div class="work-tags">
+          <span class="work-tag">Copywriting</span>
+          <span class="work-tag">GDN</span>
+          <span class="work-tag">Brand Compliance</span>
+          <span class="work-tag">Global Campaigns</span>
+        </div>
+        <div class="work-outcomes">
+          <div class="work-outcome">Delivered 20+ banner copy sets within tight deadlines</div>
+          <div class="work-outcome">Maintained alignment with P&G's global creative and brand standards</div>
+          <div class="work-outcome">Passed multiple regional compliance reviews across markets</div>
+        </div>
+        <div class="work-images">
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/b6a6dd01-06d5-11f1-98e7-0242ac110002-unnamed-2-2.png" alt="Gillette Banner" loading="lazy"></div>
+            <div class="work-img-cap">Gillette GDN Banner</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/f8fd451f-06d5-11f1-bce5-0242ac110002-Whisper-ultra-clean.png" alt="Whisper Banner" loading="lazy"></div>
+            <div class="work-img-cap">Whisper GDN Banner</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/abd1e470-06d6-11f1-8957-0242ac110002-Friends-with-Benefits-Final.png" alt="Friends with Benefits" loading="lazy"></div>
+            <div class="work-img-cap">Friends with Benefits Banner</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-arrow">↗</div>
+    </div>
+
+    <!-- 3. US Polo -->
+    <div class="work-item" onclick="toggleWork(this)">
+      <div class="work-number">03</div>
+      <div class="work-content">
+        <div class="work-client">US Polo Association (India)</div>
+        <div class="work-title">Integrated Digital Strategy</div>
+        <div class="work-desc">Led brand communication strategies aligning creative with core business goals. Developed integrated content strategies across digital and traditional channels to maximize brand visibility and audience engagement.</div>
+        <div class="work-tags">
+          <span class="work-tag">Brand Strategy</span>
+          <span class="work-tag">Content Strategy</span>
+          <span class="work-tag">Digital</span>
+          <span class="work-tag">Social Media</span>
+        </div>
+        <div class="work-outcomes">
+          <div class="work-outcome">Achieved 20M+ impressions and 68,326+ clicks across campaigns</div>
+          <div class="work-outcome">Generated 7M organic reach with 2.1M engagement — exceptional 31.67% engagement rate</div>
+          <div class="work-outcome">Significantly boosted brand visibility and audience retention through strategic content alignment</div>
+        </div>
+      </div>
+      <div class="work-arrow">↗</div>
+    </div>
+
+    <!-- 4. JSW Group -->
+    <div class="work-item" onclick="toggleWork(this)">
+      <div class="work-number">04</div>
+      <div class="work-content">
+        <div class="work-client">JSW Group</div>
+        <div class="work-title">Corporate Communications & Campaign Management</div>
+        <div class="work-desc">Managed social media, corporate communications, and event promotions for a $10 billion industrial conglomerate. Developed messaging for CSR initiatives, leadership announcements, and large-scale corporate events.</div>
+        <div class="work-tags">
+          <span class="work-tag">Corporate Comms</span>
+          <span class="work-tag">Social Media</span>
+          <span class="work-tag">CSR</span>
+          <span class="work-tag">Events</span>
+          <span class="work-tag">Award-Winning</span>
+        </div>
+        <div class="work-outcomes">
+          <div class="work-outcome">Strengthened corporate voice through clear, consistent messaging across all channels</div>
+          <div class="work-outcome">Coordinated communications for multiple high-visibility events and CSR campaigns</div>
+          <div class="work-outcome">Award-winning #MoreThanSteel campaign — Best Industrial Brand at Social Samosa</div>
+        </div>
+        <div class="work-images">
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/5fcdb8a9-06dc-11f1-b3cf-0242ac110002-JSW1_.png" alt="JSW Corporate Post" loading="lazy"></div>
+            <div class="work-img-cap">Corporate Post</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/d8fb0efd-06dc-11f1-b1ac-0242ac110002-jsw_2.png" alt="JSW Event" loading="lazy"></div>
+            <div class="work-img-cap">Event Promotion</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/08b3ea3e-06dd-11f1-a9ab-0242ac110002-jsw_3.png" alt="JSW CSR" loading="lazy"></div>
+            <div class="work-img-cap">CSR Campaign</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-arrow">↗</div>
+    </div>
+
+    <!-- 5. Rose Tutoring -->
+    <div class="work-item" onclick="toggleWork(this)">
+      <div class="work-number">05</div>
+      <div class="work-content">
+        <div class="work-client">Rose Tutoring</div>
+        <div class="work-title">Rebranding & Digital Marketing Strategy</div>
+        <div class="work-desc">Led a full rebrand including logo, web content, and marketing materials to modernize the brand and attract parents seeking personalized learning support.</div>
+        <div class="work-tags">
+          <span class="work-tag">Rebranding</span>
+          <span class="work-tag">Logo Design</span>
+          <span class="work-tag">Web Content</span>
+          <span class="work-tag">Paid Media</span>
+        </div>
+        <div class="work-outcomes">
+          <div class="work-outcome">Delivered full rebrand and digital content refresh from concept to launch</div>
+          <div class="work-outcome">Improved communication clarity and brand perception for target audience</div>
+          <div class="work-outcome">Established consistent visual and verbal identity across all touchpoints</div>
+        </div>
+        <div class="work-images">
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/b2789e98-06ea-11f1-a73f-0242ac110002-Rose_Tutoring_logo.png" alt="Rose Tutoring Logo" loading="lazy"></div>
+            <div class="work-img-cap">Brand Logo</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/fee825f6-06d2-11f1-b263-0242ac110002-unnamed-5.png" alt="Paid Media" loading="lazy"></div>
+            <div class="work-img-cap">Paid Media & Social</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/240ce7c2-06d3-11f1-8462-0242ac110002-unnamed.jpg" alt="Marketing Asset" loading="lazy"></div>
+            <div class="work-img-cap">Marketing Asset</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-arrow">↗</div>
+    </div>
+
+    <!-- 6. Souzas Kitchen -->
+    <div class="work-item" onclick="toggleWork(this)">
+      <div class="work-number">06</div>
+      <div class="work-content">
+        <div class="work-client">Souzas Kitchen</div>
+        <div class="work-title">Brand Management & Creative Direction</div>
+        <div class="work-desc">Handled brand management and creative direction for a Portuguese-inspired cloud kitchen from launch. Oversaw logo design, visual identity, and all social media campaigns through sustained promotion.</div>
+        <div class="work-tags">
+          <span class="work-tag">Brand Identity</span>
+          <span class="work-tag">Creative Direction</span>
+          <span class="work-tag">Social Media</span>
+          <span class="work-tag">Logo Design</span>
+        </div>
+        <div class="work-outcomes">
+          <div class="work-outcome">Built cohesive brand identity and tone from the ground up</div>
+          <div class="work-outcome">Directed creative production for logo, packaging, and content rollout</div>
+          <div class="work-outcome">Established consistent storytelling and design for social presence</div>
+        </div>
+        <div class="work-images">
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/8ccf1513-06e1-11f1-9b37-0242ac110002-souza_kitchen_logo.png" alt="Souzas Logo" loading="lazy"></div>
+            <div class="work-img-cap">Brand Logo</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/744213a3-06e0-11f1-8f0f-0242ac110002-souzas.png" alt="Campaign" loading="lazy"></div>
+            <div class="work-img-cap">Kitchen Campaign</div>
+          </div>
+          <div>
+            <div class="work-img-wrap"><img src="https://cdn.b12.io/client_media/MFpWhLrK/8a3f7cc1-06e0-11f1-9507-0242ac110002-souzas_1.png" alt="Final Campaign" loading="lazy"></div>
+            <div class="work-img-cap">Final Campaign</div>
+          </div>
+        </div>
+      </div>
+      <div class="work-arrow">↗</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">// 03 — Contact</div>
+  <div class="contact-grid">
+    <div>
+      <h2 class="contact-heading">Let's<br>Work<br><span>Together</span></h2>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:fernandesadrianca@gmail.com" class="contact-link">
+        <span class="contact-link-label">Email</span>
+        <span class="contact-link-value">fernandesadrianca@gmail.com</span>
+      </a>
+      <a href="https://linkedin.com/in/adrian-fernandes-toronto" target="_blank" rel="noopener" class="contact-link">
+        <span class="contact-link-label">LinkedIn</span>
+        <span class="contact-link-value">adrian-fernandes-toronto</span>
+      </a>
+      <a href="#work" class="contact-link">
+        <span class="contact-link-label">Location</span>
+        <span class="contact-link-value">Toronto, Canada</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-copy">© 2026 Adrian Fernandes. All rights reserved.</span>
+  <span class="footer-copy">Marketing & Creative Professional</span>
+</footer>
+
+<script>
+  function toggleWork(el) {
+    const isOpen = el.classList.contains('open');
+    document.querySelectorAll('.work-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) el.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
